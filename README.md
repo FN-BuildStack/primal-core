@@ -28,8 +28,92 @@ For processing performance, the suite does not strictly rely on randomness for s
 
 It is recommended to deploy Primal-Core within an isolated virtual environment to maintain dependency integrity.
 
-1. **Clone the repository:**
-   ```bash
-   git clone [https://github.com/](https://github.com/)<your-username>/primal-core.git
-   cd primal-core
+### 1. Clone the Repository
 
+```bash
+git clone https://github.com/FN-BuildStack/primal-core.git
+cd primal-core
+```
+
+### 2. Initialize the Virtual Environment
+
+#### Linux / macOS
+
+```bash
+python -m venv venv
+source venv/bin/activate
+```
+
+#### Windows PowerShell
+
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+```
+
+### 3. Install Testing Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+## Usage and Execution
+
+Initialize the interactive Command Line Interface by executing the source module directly:
+
+```bash
+python -m src.cli
+```
+
+---
+
+## Supported Commands
+
+### `check <integer>`
+
+Performs a direct primality evaluation on the provided integer and returns the modular exponentiation latency.
+
+#### Example
+
+```text
+[primal-core] > check 2147483647
+[*] Evaluating: 2147483647...
+[+] Result: PRIME
+[+] Execution Time: 0.2287 ms
+```
+
+---
+
+### `benchmark <iterations>`
+
+Triggers a high-load stress test, executing the primality suite against massive random integers up to the 64-bit limit:
+
+$$
+2^{64} - 1
+$$
+
+Generates a performance matrix upon completion.
+
+#### Example
+
+```text
+[primal-core] > benchmark 50000
+[*] Initializing benchmark with 50000 iterations...
+```
+
+---
+
+## Test Coverage
+
+The suite includes automated unit tests handled by `pytest`, verifying:
+
+- Edge cases
+- Small primes
+- Composite numbers
+- Large-scale known primes
+
+Run the test suite with:
+
+```bash
+pytest tests/
+```
